@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Thundercats Chat</title>
-  <!-- Material Icons para ícones modernos -->
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
   <style>
     :root {
@@ -36,7 +35,105 @@
       overflow: hidden;
     }
 
-    /* --- HEADER --- */
+    /* --- TELAS DE AUTENTICAÇÃO / PERFIL --- */
+    .auth-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-primary);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .auth-card {
+      background-color: var(--bg-secondary);
+      width: 100%;
+      max-width: 380px;
+      padding: 24px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .auth-card h2 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .auth-card p {
+      color: var(--text-sub);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .auth-input {
+      width: 100%;
+      background-color: #2a3942;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text-main);
+      font-size: 16px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .auth-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-auth {
+      width: 100%;
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Avatar Upload */
+    .avatar-picker {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 16px auto;
+    }
+
+    .avatar-picker img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #2a3942;
+      border: 2px solid var(--accent);
+    }
+
+    .avatar-picker-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background-color: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* --- LAYOUT DO CHAT --- */
     .chat-header {
       background-color: var(--bg-secondary);
       padding: 10px 16px;
@@ -44,7 +141,6 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      z-index: 10;
     }
 
     .user-profile {
@@ -64,24 +160,11 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      background-color: #2a3942;
-    }
-
-    .status-dot {
-      position: absolute;
-      bottom: 2px;
-      right: 2px;
-      width: 10px;
-      height: 10px;
-      background-color: var(--accent);
-      border-radius: 50%;
-      border: 2px solid var(--bg-secondary);
     }
 
     .user-info .nickname {
       font-weight: 600;
       font-size: 16px;
-      color: var(--text-main);
     }
 
     .user-info .status-text {
@@ -89,25 +172,11 @@
       color: var(--accent);
     }
 
-    .header-actions {
-      display: flex;
-      gap: 16px;
-      color: var(--icon-color);
-    }
-
-    .header-actions .material-icons {
-      cursor: pointer;
-      font-size: 22px;
-    }
-
-    /* --- ÁREA DE MENSAGENS --- */
     .chat-messages {
       flex: 1;
       padding: 16px;
       overflow-y: auto;
       background-color: var(--bg-chat);
-      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-      background-size: 24px 24px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -117,22 +186,10 @@
       display: flex;
       flex-direction: column;
       max-width: 80%;
-      position: relative;
-      animation: fadeIn 0.2s ease-in-out;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .message-wrapper.sent {
-      align-self: flex-end;
-    }
-
-    .message-wrapper.received {
-      align-self: flex-start;
-    }
+    .message-wrapper.sent { align-self: flex-end; }
+    .message-wrapper.received { align-self: flex-start; }
 
     .message-bubble {
       padding: 8px 12px;
@@ -140,18 +197,10 @@
       font-size: 14.5px;
       line-height: 1.4;
       word-wrap: break-word;
-      position: relative;
     }
 
-    .message-wrapper.sent .message-bubble {
-      background-color: var(--msg-sent);
-      border-top-right-radius: 2px;
-    }
-
-    .message-wrapper.received .message-bubble {
-      background-color: var(--msg-received);
-      border-top-left-radius: 2px;
-    }
+    .message-wrapper.sent .message-bubble { background-color: var(--msg-sent); }
+    .message-wrapper.received .message-bubble { background-color: var(--msg-received); }
 
     .message-sender {
       font-size: 12px;
@@ -161,33 +210,18 @@
     }
 
     .message-footer {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 4px;
-      margin-top: 2px;
-      float: right;
-      margin-left: 12px;
-    }
-
-    .message-time {
       font-size: 11px;
       color: rgba(255, 255, 255, 0.6);
+      float: right;
+      margin-left: 10px;
     }
 
-    .message-status {
-      font-size: 14px;
-      color: #53bdeb;
-    }
-
-    /* --- BARRA DE ENTRADA (INPUT BAR) --- */
     .chat-input-bar {
       background-color: var(--bg-secondary);
       padding: 8px 12px;
       display: flex;
       align-items: center;
       gap: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .btn-icon {
@@ -195,24 +229,17 @@
       border: none;
       color: var(--icon-color);
       cursor: pointer;
+      padding: 6px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
-      border-radius: 50%;
-      transition: background 0.2s;
-    }
-
-    .btn-icon:active {
-      background-color: rgba(255, 255, 255, 0.1);
     }
 
     .input-container {
       flex: 1;
       background-color: #2a3942;
       border-radius: 20px;
-      display: flex;
-      align-items: center;
       padding: 4px 12px;
     }
 
@@ -226,10 +253,6 @@
       padding: 8px 0;
     }
 
-    .input-container input::placeholder {
-      color: var(--text-sub);
-    }
-
     .btn-send {
       background-color: var(--accent);
       color: #fff;
@@ -237,85 +260,260 @@
       width: 42px;
       height: 42px;
     }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <!-- CABEÇALHO DO APP -->
+  <!-- TELA 1: DIGITAR NUMERO DE TELEFONE -->
+  <div id="stepPhone" class="auth-overlay">
+    <div class="auth-card">
+      <h2>Thundercats ⚡</h2>
+      <p>Digite seu número de celular com DDD para receber o código de verificação.</p>
+      <input type="tel" id="phoneNumber" class="auth-input" placeholder="+55 88 99999-9999" />
+      <button class="btn-auth" id="btnSendCode">Enviar Código por SMS</button>
+      <div id="recaptcha-container"></div>
+    </div>
+  </div>
+
+  <!-- TELA 2: CÓDIGO DE VERIFICAÇÃO (SMS) -->
+  <div id="stepCode" class="auth-overlay hidden">
+    <div class="auth-card">
+      <h2>Código SMS</h2>
+      <p>Insira o código de 6 dígitos enviado para seu telefone.</p>
+      <input type="number" id="verificationCode" class="auth-input" placeholder="123456" />
+      <button class="btn-auth" id="btnVerifyCode">Confirmar e Entrar</button>
+    </div>
+  </div>
+
+  <!-- TELA 3: CADASTRO DE PERFIL (APELIDO + FOTO) -->
+  <div id="stepProfile" class="auth-overlay hidden">
+    <div class="auth-card">
+      <h2>Seu Perfil</h2>
+      <p>Escolha sua foto e apelido para aparecer nas conversas.</p>
+      
+      <div class="avatar-picker">
+        <img id="profilePreview" src="https://via.placeholder.com/150/00a884/ffffff?text=TC" alt="Foto de perfil" />
+        <label for="fileAvatar" class="avatar-picker-btn">
+          <span class="material-icons" style="font-size: 18px;">photo_camera</span>
+        </label>
+        <input type="file" id="fileAvatar" accept="image/*" style="display: none;" />
+      </div>
+
+      <input type="text" id="userNicknameInput" class="auth-input" placeholder="Seu Apelido" />
+      <button class="btn-auth" id="btnSaveProfile">Concluir Cadastro</button>
+    </div>
+  </div>
+
+  <!-- TELA PRINCIPAL: CHAT THUNDERCATS -->
   <header class="chat-header">
     <div class="user-profile">
       <div class="avatar-container">
-        <img id="userAvatar" src="https://via.placeholder.com/150/00a884/ffffff?text=TC" alt="Foto de perfil" />
-        <span class="status-dot"></span>
+        <img id="chatHeaderAvatar" src="https://via.placeholder.com/150/00a884/ffffff?text=TC" alt="Perfil" />
       </div>
       <div class="user-info">
-        <div class="nickname" id="userNickname">Thundercats Chat</div>
+        <div class="nickname" id="chatHeaderName">Thundercats Chat</div>
         <div class="status-text">online</div>
       </div>
     </div>
     <div class="header-actions">
-      <span class="material-icons">search</span>
-      <span class="material-icons">more_vert</span>
+      <span class="material-icons" id="btnLogout" title="Sair da Conta">logout</span>
     </div>
   </header>
 
-  <!-- ÁREA DE MENSAGENS -->
   <main class="chat-messages" id="chatMessages">
-    <!-- Mensagem de Exemplo Recebida -->
-    <div class="message-wrapper received">
-      <div class="message-bubble">
-        <div class="message-sender">Suporte Thundercats</div>
-        Bem-vindo ao novo visual do Thundercats! ⚡
-        <div class="message-footer">
-          <span class="message-time">10:30</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mensagem de Exemplo Enviada -->
-    <div class="message-wrapper sent">
-      <div class="message-bubble">
-        Ficou sensacional! Já está no estilo WhatsApp.
-        <div class="message-footer">
-          <span class="message-time">10:31</span>
-          <span class="material-icons message-status">done_all</span>
-        </div>
-      </div>
-    </div>
+    <!-- Mensagens do Chat em Tempo Real aparecerão aqui -->
   </main>
 
-  <!-- BARRA DE DIGITAÇÃO E MÍDIAS -->
   <footer class="chat-input-bar">
-    <button class="btn-icon" id="btnSticker" title="Stickers/Figurinhas">
-      <span class="material-icons">sentiment_satisfied_alt</span>
-    </button>
-
-    <button class="btn-icon" id="btnAttach" title="Anexar foto/galeria">
-      <span class="material-icons">attach_file</span>
-    </button>
-
+    <button class="btn-icon" id="btnSticker"><span class="material-icons">sentiment_satisfied_alt</span></button>
+    <button class="btn-icon" id="btnAttach"><span class="material-icons">attach_file</span></button>
     <div class="input-container">
       <input type="text" id="messageInput" placeholder="Mensagem" autocomplete="off" />
     </div>
-
-    <button class="btn-icon btn-send" id="btnSendOrRecord" title="Enviar / Gravar Áudio">
-      <span class="material-icons" id="micOrSendIcon">mic</span>
-    </button>
+    <button class="btn-icon btn-send" id="btnSend"><span class="material-icons">send</span></button>
   </footer>
 
-  <script>
-    // Lógica para alternar o ícone do botão entre Microfone e Enviar ao digitar
-    const messageInput = document.getElementById('messageInput');
-    const micOrSendIcon = document.getElementById('micOrSendIcon');
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
-    messageInput.addEventListener('input', () => {
-      if (messageInput.value.trim().length > 0) {
-        micOrSendIcon.textContent = 'send';
-      } else {
-        micOrSendIcon.textContent = 'mic';
+  <script>
+    // Configuração oficial do seu Firebase appmensagem-cc296
+    const firebaseConfig = {
+      apiKey: "AIzaSyBBCTY01gDGYrRNG-2FurrZvEaYrU9C01A",
+      authDomain: "appmensagem-cc296.firebaseapp.com",
+      databaseURL: "https://appmensagem-cc296-default-rtdb.firebaseio.com",
+      projectId: "appmensagem-cc296",
+      storageBucket: "appmensagem-cc296.firebasestorage.app",
+      messagingSenderId: "802722433699",
+      appId: "1:802722433699:web:d4ef8c5073591f0a038d16",
+      measurementId: "G-QZCWGZZL3L"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+
+    let confirmationResultGlobal = null;
+    let currentUserProfile = { name: '', photo: '' };
+
+    // Inicializa reCAPTCHA invisível do Firebase Phone Auth
+    window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+      'size': 'invisible'
+    });
+
+    // Passo 1: Enviar SMS
+    document.getElementById('btnSendCode').addEventListener('click', () => {
+      const phoneNumber = document.getElementById('phoneNumber').value.trim();
+      if (!phoneNumber) return alert('Por favor, digite seu número com DDD!');
+
+      auth.signInWithPhoneNumber(phoneNumber, window.recaptchaVerifier)
+        .then((confirmationResult) => {
+          confirmationResultGlobal = confirmationResult;
+          document.getElementById('stepPhone').classList.add('hidden');
+          document.getElementById('stepCode').classList.remove('hidden');
+        })
+        .catch((error) => {
+          alert('Erro ao enviar SMS: ' + error.message);
+        });
+    });
+
+    // Passo 2: Validar Código SMS
+    document.getElementById('btnVerifyCode').addEventListener('click', () => {
+      const code = document.getElementById('verificationCode').value.trim();
+      if (!code) return alert('Digite o código de 6 dígitos!');
+
+      confirmationResultGlobal.confirm(code)
+        .then((result) => {
+          const user = result.user;
+          checkUserProfile(user);
+        })
+        .catch((error) => {
+          alert('Código inválido ou expirado!');
+        });
+    });
+
+    // Passo 3: Preview e Upload da Foto de Perfil
+    document.getElementById('fileAvatar').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          currentUserProfile.photo = event.target.result;
+          document.getElementById('profilePreview').src = event.target.result;
+        };
+        reader.readAsDataURL(file);
       }
     });
-  </script>
 
+    // Passo 4: Salvar Perfil
+    document.getElementById('btnSaveProfile').addEventListener('click', () => {
+      const nickname = document.getElementById('userNicknameInput').value.trim();
+      if (!nickname) return alert('Digite seu apelido!');
+
+      const user = auth.currentUser;
+      const photoUrl = currentUserProfile.photo || 'https://via.placeholder.com/150/00a884/ffffff?text=' + nickname[0].toUpperCase();
+
+      db.ref('users/' + user.uid).set({
+        nickname: nickname,
+        photoUrl: photoUrl,
+        phone: user.phoneNumber
+      }).then(() => {
+        document.getElementById('stepProfile').classList.add('hidden');
+        loadChat(nickname, photoUrl);
+      });
+    });
+
+    // Verificar se Perfil já existe no banco
+    function checkUserProfile(user) {
+      db.ref('users/' + user.uid).once('value').then((snapshot) => {
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          document.getElementById('stepPhone').classList.add('hidden');
+          document.getElementById('stepCode').classList.add('hidden');
+          document.getElementById('stepProfile').classList.add('hidden');
+          loadChat(data.nickname, data.photoUrl);
+        } else {
+          document.getElementById('stepPhone').classList.add('hidden');
+          document.getElementById('stepCode').classList.add('hidden');
+          document.getElementById('stepProfile').classList.remove('hidden');
+        }
+      });
+    }
+
+    // Monitorar Estado do Usuário
+    auth.onAuthStateChanged((user) => {
+      if (user) {
+        checkUserProfile(user);
+      } else {
+        document.getElementById('stepPhone').classList.remove('hidden');
+      }
+    });
+
+    // Logout
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      auth.signOut();
+    });
+
+    // Lógica do Chat em Tempo Real
+    function loadChat(nickname, photoUrl) {
+      document.getElementById('chatHeaderName').textContent = nickname;
+      if (photoUrl) document.getElementById('chatHeaderAvatar').src = photoUrl;
+
+      // Escutar novas mensagens
+      db.ref('messages').off();
+      db.ref('messages').on('child_added', (snapshot) => {
+        const msg = snapshot.val();
+        renderMessage(msg);
+      });
+    }
+
+    document.getElementById('btnSend').addEventListener('click', sendMessage);
+    document.getElementById('messageInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      if (!text || !auth.currentUser) return;
+
+      db.ref('users/' + auth.currentUser.uid).once('value').then((snapshot) => {
+        const user = snapshot.val();
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        db.ref('messages').push({
+          senderUid: auth.currentUser.uid,
+          senderName: user ? user.nickname : 'Usuário',
+          text: text,
+          time: time
+        });
+
+        input.value = '';
+      });
+    }
+
+    function renderMessage(msg) {
+      const messagesContainer = document.getElementById('chatMessages');
+      const isSent = auth.currentUser && msg.senderUid === auth.currentUser.uid;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = `message-wrapper ${isSent ? 'sent' : 'received'}`;
+
+      wrapper.innerHTML = `
+        <div class="message-bubble">
+          ${!isSent ? `<div class="message-sender">${msg.senderName}</div>` : ''}
+          ${msg.text}
+          <div class="message-footer">${msg.time}</div>
+        </div>
+      `;
+
+      messagesContainer.appendChild(wrapper);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+  </script>
 </body>
 </html>
