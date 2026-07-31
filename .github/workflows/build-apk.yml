@@ -27,6 +27,11 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
+      - name: Prepare Web Assets
+        run: |
+          mkdir -p www
+          cp index.html www/
+
       - name: Sync Capacitor
         run: npx cap sync android
 
